@@ -1,6 +1,9 @@
 # CoFrance v2
 The next evolution of French ATC Solutions.
 
+> [!WARNING]
+> From v2.4.0 onward, plugin is strictly compatible with EuroScope v3.2.13 and v3.2.14
+
 ## Screenshots
 <p align="center">
 <img width="49%" height="49%" alt="CoFrance Agenda Preview" src="https://github.com/user-attachments/assets/6f45253e-1e9c-4fc4-8c36-2b223ac6aebc" />
