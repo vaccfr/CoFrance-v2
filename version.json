@@ -1,8 +1,8 @@
 {
   "$schema": "./.github/schema/version.schema.json",
   "branch": "main",
-  "plugin_version": "2.3.9",
-  "CoFrance.toml_version": "1.1.6",
+  "plugin_version": "2.4.0",
+  "CoFrance.toml_version": "1.1.7",
   "manifest.json_version": "1.1.6",
   "sector_ownership.json_version": "1.0.7",
   "sector_levels.geojson_version": "1.0.5",
@@ -16,5 +16,5 @@
   "CoFrance-Bold.ttf_version": "1.0.4",
   "sounds_version": "1.0.2",
   "aircrafts.json_version": "1.0.1",
-  "CoFranceUserManual.pdf_version": "1.1.4"
+  "CoFranceUserManual.pdf_version": "2.4.0"
 }

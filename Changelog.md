@@ -1,3 +1,156 @@
+# CoFrance v2.4.0 Changelog
+
+> [!WARNING]
+> From v2.4.0 onward, plugin is strictly compatible with EuroScope v3.2.13 and v3.2.14
+
+### Improvements
+- SID, STAR and TRANS popups now list procedures alphabetically and open centered on the current one
+- RGB values inside Range rings window are now scrollable
+- Map window now opens to correct folder based on connected callsign
+- CoFrance popups now control pseudo pilots behavior when connected in sweatbox
+- Middle click in Man Trf popup allows to preselect next sector
+- HOP in ASPD and AHDG popups now also works from the tracking sector: it proposes the speed/heading to the next sector, who accepts (left click on coordination field, or picking the same value) or refuses (right click)
+- Tag positions are now kept per radar screen and per inset window: moving a tag in one ASR or inset no longer moves it everywhere else
+- Holding list now only auto-opens if relevant for current sector
+- Improved radar display performance with many aircraft on screen, especially while hovering or dragging tags
+- Reduced CPU usage in many cases (when drawing aircraft tags, waypoint and departure lists with many aircraft connected, tag anti-overlap in busy sectors, tag drawing, many flight plan updates, hovering the CFL popup list, moving the mouse over the radar, intention codes and flight filters on every radar update,  tag hover detection, medium-term conflict detection, ETA predictions and the QDM/SEP tools
+- The hover SEP is now pinned with the left or right Alt key instead of Caps Lock
+- Pinned hover SEP now draw QDM and SEP lines, each can be hidden using right click on it
+- Modify SFPL window OK button is now disabled when not connected as a controller
+- Direct-to and heading clearances no longer send holding clear messages to other controllers when the aircraft was not holding
+- A reconnecting aircraft is only restored (re-tracked with its previous clearances) when it is near where it disconnected; another pilot reusing the callsign now appears as a new flight
+- CPDLC clearances are now sent to the pilot immediately instead of up to 5 seconds later
+- Faster and safer EuroScope shutdown and plugin unload
+- A map file saved with an error (or caught half-written) no longer makes all maps disappear: the current maps are kept until the file loads correctly
+- Settings profiles and saved views can no longer be lost if EuroScope crashes while saving, or when views.json could not be read at startup
+- Lists now sort flight level columns numerically (FL90 before FL350), and sorting the departure list can no longer crash EuroScope
+- Aircraft appear much faster after connecting on a busy network
+- Contextual filter now stays on until the wheel is released even if the mouse leaves the field
+- While contextual filter is enabled cursor becomes a funnel and a tooltip is shown with the filtering values
+- Optimized performance: lighter route drawing, flight-plan updates and holding list checks
+- Datablock icon (chain left of the tag) can now be left-clicked to recall the aircraft's conflict group from the Agenda, if the aircraft is in several datablocks, each click moves to the next one
+- Radar drawing order: all aircraft symbols and speed vectors are drawn first, then the leader lines, and the tags last, so no symbol or leader line is ever drawn over a tag
+- Conflict group octagon is now drawn smooth and symmetrical
+- Vz in tagged layout is now a persistent option in setting window
+- Improved map window with folder tree and search functionality
+- Improved Views window with folder tree and search functionality
+- Quick look is now active until disabled instead of lasting 5 seconds
+- CPDLC indicator now becomes blue as long as a downlinked request is unanswered
+- Better rendering of the CPDLC History message window with sortable columns
+- CPDLC History message window now has a fixed width, hovering a message too long to fit shows it in full
+- Better rendering of the inset windows
+- Auto mouse position option now always places cursor to correct position when opening popups
+- RAM alert is now more tolerant
+- Hovering COPX button in popup  Waypoint now preview route to this waypoint
+- COPX button in popup Waypoint now shows and selects the full waypoint when the COPX is abbreviated to its first 3 letters (LOR for LORNI)
+- Improved STCA logic to reduce false positives
+- The STCA list and its sound are now only triggered by alerts involving at least one assumed flight
+- Scratchpad read logic is now correct
+- An unread scratchpad is only displayed for flights being transferred or assumed, and from notified when the other controller of the pair wrote it. It stays in the detailed tag for the others
+- AFK time and state is now shared between controllers
+- Right click on the coordination field now also dismisses a COPN/COPX/EFL/XFL request left unanswered
+- MINHSEP list now only opens if at least one of the flight in the pair is assumed
+- 3 letters COPX now correctly expand to full FIX name
+- CoFrance maps now correctly shows when using "Display scope as" option
+
+### Additions
+- REV highlight: on a seen flight, an EFL, XFL, next sector, intention code, HFL, STAR or arrival runway changed by someone else (the other controller of the pair, another sector or EuroScope) is displayed in bold with the callsign, until a right click on one of them or on the iCOOP. These flights are also in the NotSeen/Rev list. Requires Seen / Not Seen to be enabled
+- iCOOP tag field (`icoop` in the tag layout) for the notified, transferred and assumed flights of a radariste / organique pair. Click to check it: both see it, and once checked only the detailed tag shows it
+- Local highlight: modifier + middle click on a tag field makes its text pink, only for you. The existing highlight (middle click) is now the suite highlight, shared between the radariste and the organique
+- Radariste / organique pairs: two controllers work one position with the same information. The radariste creates a code in the settings window ("Pair..."), the organique (connected as another position) enters it. What the organique does on a flight is done by the radariste's EuroScope, both can point flights to each other. Each confirms holds, clears notifications and coordination results, and acknowledges lost flights, FMP measures and the next sector indicator, for themselves. "FAILED" blinks in the top bar of the organique while the radariste is disconnected: they can only read until then
+- Holds, HFL, lost and min/max rates are now shared between controllers through the CoFrance server instead of scratchpad messages (VATSIM, sweatbox and sweatbox-2), including with controllers who connect later.
+- POINT, Skip and speed, heading and runway coordinations go through the CoFrance server too. A message tells you when the other controller is not connected to CoFrance or did not receive it. "REDUCED" is shown in the top bar, with what does not work under it, while the server cannot be reached
+- DCL column inside CoFrance Departure list
+- Right click on the SID tag field writes the displayed SID (vSID's or EuroScope's) and its runway into the flight plan route
+- Added CDM items to CoFrance departure list
+- Mode S SFL, IAS and Mach tag fields now use EHS Link's downlinked data when available (falls back to computed IAS/Mach otherwise)
+- Added @SFL alert when available
+- Added NeoChat native integration
+- Added TopBar menu type in place of sidemenu. Option is found in setting window
+- Added notes (only through topbar menu)
+- Added "Windows Follow EuroScope" option, making CoFrance window position saved relative on Euroscope screen position
+- Added route out-of-scope symbol when a route extend beyond the sector area
+- Added controller late CPDLC downlinked request state
+- Added Modifier + Left click on GS tag field to toggle individual VV for this flight
+- Added proposed XFL in parentheses
+- Added "CPDLC dialogue pending" transfer confirmation window
+- Added Modifier + Left click on holding symbol to open corresponding holding list
+
+### Fixes
+- Fixed Tags not being draggable inside inset windows
+- Fixed radar menu opening when right-clicking Euroscope toolbar/chatbox with "Right click for menu" setting enabled
+- Fixed Contextual filters not activating if Tag Font size offset was greater than 0
+- Fixed possible EuroScope freeze or crash when using Stream Deck buttons
+- Fixed assigned vertical rate being cleared by other controllers when the aircraft reached its cleared level
+- Fixed clicking a CPDLC request in the message list or history opening the wrong request, or crashing EuroScope
+- Fixed EuroScope closing at startup when a CoFrance data file is malformed
+- Fixed EuroScope crashing later in the session after CoFrance failed to start
+- Fixed EuroScope possible crash when CoFrance is unloaded and loaded again in the same session
+- Fixed possible EuroScope freeze when closing some CoFrance windows or pressing Enter in a CoFrance text field
+- Fixed possible crash drawing restricted area labels after saving settings or reloading the configuration
+- Fixed EuroScope crashing when typing a CoFrance command before opening a CoFrance radar screen
+- Fixed possible EuroScope crash when a holding aircraft has an empty or unreadable route
+- Fixed possible EuroScope crash or freeze when the wind data download is corrupted
+- Fixed setting the ground state erasing or corrupting the scratchpad
+- Fixed possible crash and CPDLC request/uplink indicators disappearing from tags after a flight plan update
+- Fixed EuroScope crash when the CPDLC server sends a message without a valid time
+- Fixed possible crashes and wrong results from invalid numbers typed in EFL/XFL popups or received in coordination messages
+- Fixed the contextual filter sometimes hiding or showing aircraft at random when their CFL is not a number (CA, CL)
+- Fixed possible crash when closing a radar screen while a CoFrance popup, altitude filter panel or radar menu opened from it was still shown
+- Fixed restricted areas and their intrusion alerts disappearing for a minute when the area server has a brief error, and one bad reservation no longer hides all the others
+- Fixed rare silent EuroScope crashes from errors inside combo-box selections or the browser window
+- Fixed tags disappearing or EuroScope failing to load CoFrance when a tag format, intention code, predefined hold or aircraft data file contains an unexpected value
+- Fixed possible EuroScope crash or freeze on exit caused by the tag anti-overlap
+- Fixed Oceanic clearances and ECFMP measures bad entries from the server hiding all the others, the oceanic clearance time is no longer off by the local time zone, and a repeated oceanic error is shown only once
+- Fixed pilot text prefill and command-line reads possibly targeting a closed EuroScope input box
+- Fixed memory use slowly growing for each aircraft over a long session
+- Fixed Conflict alert sound stopping other sound notification while active
+- Fixed filed being reloaded mid write
+- Fixed ASSR popup returning empty SSR when closed without a value
+- Fixed Waypoint list not saving its maximum number of entries
+- Fixed a case where Range rings and anti-overlap zones saved in the ASR could not be loaded
+- Fixed several rare crashes
+- Fixed wind data not downloaded due to antivirus HTTPS scanning
+- Fixed Contextual filter filtering flight climbing through the filters FL span
+- Fixed hover SEP pinning not being consistent
+- Fixed flight group indicator not shown in tagged layout when flight was part of a group
+- Fixed extended tags closing when mouse didn't left it in inset windows
+- Fixed tooltip not showing in inset windows
+- Fixed hovered field detection in inset windows
+- Fixed track actions not being recorded in inset windows
+- Fixed SEP/QDM and route extrapolation not working in inset windows
+- Fixed views not refreshing background map when clicked
+- Fixed leader line drawing through flight tag
+- Fixed highlighted extended tag field not being displayed in tagged layout
+- Fixed a bug where agenda was not displayed at startup although configured to be shown
+- Fixed Lost list ack column being cropped
+- Fixed window framing border too thin
+- Fixed Waypoint popup not updating its COPX button after a COPX coordination
+- Fixed XFL not being hidden when CFl and XFL both equals RFL
+- Fixed disconnect flight tag still considered hovered and preventing radar zoom
+- Fixed ASPD showing for traffic on ground
+- Fixed COPN and EFL coordinations staying stuck in progress when you are not the next sector: they are no longer sent and a message tells why
+- Fixed directs not being sent to the other controllers
+- Fixed INTRU showing, and the tag staying open, for the other controller of a pair when one releases a flight
+- Fixed the assigned descent rate shown as a climb for the organique
+- Fixed REL staying for the organique after the flight was assumed
+- Fixed the STAR field keeping the previous STAR when the new procedure starts at its transition (ASBARxILSxZ is now displayed as ASBAR), or when there is none anymore
+- Fixed the organique seeing EFL and COPN instead of CFL and next waypoint on flights that do not concern the radariste
+- Fixed the REV highlight appearing when the next sector shown had not changed, or only disappeared for a while, and when the XFL became a predicted one (in brackets)
+- Fixed the organique's CPDLC History missing messages of the radariste: after a logoff, for flights out of sight, and all but the last 8 of a flight. Messages they removed no longer come back
+- Fixed a COPN/COPX/EFL/XFL request cancelled with a right click staying for the other controller of the pair and for the controller who received it (they need CoFrance too)
+- Fixed drawn route and WPT field showing the next point instead of the direct assigned by another controller, or assigned before the flight was loaded
+- Fixed WPT and CFL fields keeping the coordination color after it was accepted or refused
+- Fixed flights with an ongoing coordination being hidden below a TMA filter floor or in a custom filter area
+- Fixed Range Ring disappearing after switching ASR
+- Fixed real wind being used in sweatbox leading to wrong ModeS data calculations
+- Fixed a bug where first IAF was published to bridge instead of last
+- Fixed letter icon not showing for REL flights if scratchpad was not empty during transfer
+- Fixed AFK return time midnight wrap around
+- Fixed some NOTIFIED flights tag staying minimized instead of unminimizing
+- Fixed ASSUMED and TRANSFERIN flights being filtered by TMA filters when "filter asssume" was turned off
+
+
 # CoFrance v2.3.9 Changelog
 
 ### Improvements

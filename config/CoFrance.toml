@@ -9,6 +9,7 @@ ecfmp_api_url = "https://pintade.vatsim.fr/dataplatform/api/v1/current/ecfmp/flo
 area_api_url = "https://lara-backend.lusep.fi/data/reservations/lfxx.json"
 oceanic_api_url = "https://nattrak.vatsim.net/api/plugins"
 meteofrance_api_url= "https://dataplatform.vatsim.fr/api/v1/meteofrance"
+broker_url = "https://broker.vatsim.fr"
 
 [oceanic_data]
 brest_oceanic_entry_points = ["ETIKI", "UMLER", "SEPAL", "BUNAV", "SIVIR", "TAKAS"]
@@ -20,7 +21,7 @@ military_sectors_callsigns = [ "LFFM" ]
 
 [tag_layout]
 lines = [
-    "gs", "aspd", "scratchpad", "vz", "assigned_vz", "atyp", "hold", "eat", "coordination",
+    "icoop", "gs", "aspd", "scratchpad", "vz", "assigned_vz", "atyp", "hold", "eat", "coordination",
     "notification", "sequence", "lost", "stca", "tct", "\n",
     "contact_flag", "callsign", "cpdlc_flag", "comms", "manual_coord", "sector", "next", "rfl", "group", "\n",
     "afl", "tendency", "cfl", "wpt", "ahdg", "\n",
