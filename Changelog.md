@@ -2,7 +2,7 @@
 
 ### Improvements
 - Updated server detection SDK version
-- 
+
 ### Fixes
 - Fixed tag release not minimizing tag when "unconcerned tag minimized" option was enabled
 - Fixed Observers popup access in live and sweatbox sessions
