@@ -1,3 +1,14 @@
+# CoFrance v2.4.1 Changelog
+
+### Improvements
+- Updated server detection SDK version
+- 
+### Fixes
+- Fixed tag release not minimizing tag when "unconcerned tag minimized" option was enabled
+- Fixed Observers popup access in live and sweatbox sessions
+- Fixed tag values no updating on "Assumed as" flights tag in sweatbox
+
+
 # CoFrance v2.4.0 Changelog
 
 > [!WARNING]
