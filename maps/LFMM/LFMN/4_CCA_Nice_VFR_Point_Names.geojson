@@ -33,5 +33,7 @@
 {"type":"Feature","properties":{"uuid":"Nice VFR Point","textStyle":{"color":[255,255,255],"fontFamily":"Arial","fontSize":10,"fontWeight":400,"text":"HD1"}},"geometry":{"type":"MultiPoint","coordinates":[[6.553889,43.2225]]}},
 {"type":"Feature","properties":{"uuid":"Nice VFR Point","textStyle":{"color":[255,255,255],"fontFamily":"Arial","fontSize":10,"fontWeight":400,"text":"HE"}},"geometry":{"type":"MultiPoint","coordinates":[[6.525833,43.208333]]}},
 {"type":"Feature","properties":{"uuid":"Nice VFR Point","textStyle":{"color":[255,255,255],"fontFamily":"Arial","fontSize":10,"fontWeight":400,"text":"HD2"}},"geometry":{"type":"MultiPoint","coordinates":[[6.622222,43.206667]]}},
-{"type":"Feature","properties":{"uuid":"Nice VFR Point","textStyle":{"color":[255,255,255],"fontFamily":"Arial","fontSize":10,"fontWeight":400,"text":"HD3"}},"geometry":{"type":"MultiPoint","coordinates":[[6.667222,43.201389]]}}
+{"type":"Feature","properties":{"uuid":"Nice VFR Point","textStyle":{"color":[255,255,255],"fontFamily":"Arial","fontSize":10,"fontWeight":400,"text":"HD3"}},"geometry":{"type":"MultiPoint","coordinates":[[6.667222,43.201389]]}},
+{"type":"Feature","properties":{"uuid":"Nice VFR Point","textStyle":{"color":[255,255,255],"fontFamily":"Arial","fontSize":10,"fontWeight":400,"text":"JS"}},"geometry":{"type":"MultiPoint","coordinates":[[7.420833, 43.720278]]}},
+{"type":"Feature","properties":{"uuid":"Nice VFR Point","textStyle":{"color":[255,255,255],"fontFamily":"Arial","fontSize":10,"fontWeight":400,"text":"JE"}},"geometry":{"type":"MultiPoint","coordinates":[[7.450000, 43.732222]]}}
 ]}
